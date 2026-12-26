@@ -1,0 +1,19 @@
+# GPT-6.3 Astra as the main agent, GPT-6.2 Sol for sub-agents. Needs Codex 0.177.0 or later.
+# Do not overwrite your config. Easiest: save this file as ~/.codex/astra-sol.config.toml
+# and start with `codex --profile astra-sol`. See GUIDE.md, section 3.
+
+model = "gpt-6.3-astra"
+model_reasoning_effort = "medium"   # Codex defaults to low for this model
+review_model = "gpt-6.3-astra"
+
+approval_policy = "on-request"
+approvals_reviewer = "user"         # "auto_review" lets a reviewer agent answer instead of you
+sandbox_mode = "workspace-write"
+
+[sandbox_workspace_write]
+network_access = false
+
+[agents]
+default_subagent_model = "gpt-6.2-sol"
+default_subagent_reasoning_effort = "medium"
+max_concurrent_threads_per_session = 3

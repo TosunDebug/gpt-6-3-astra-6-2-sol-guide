@@ -1,0 +1,22 @@
+# Command rules apply to commands Codex asks to run outside the sandbox.
+# They match command prefixes only: "git push origin --force" is prompted, not forbidden.
+# Treat them as a reminder, not a security boundary.
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "prompt",
+    justification = "Pushing publishes work. Confirm it.",
+    match = ["git push origin main"],
+    not_match = ["git status"],
+)
+prefix_rule(
+    pattern = ["git", "push", ["--force", "-f"]],
+    decision = "forbidden",
+    justification = "No force push. Ask the user to do it.",
+    match = ["git push --force origin main", "git push -f"],
+)
+prefix_rule(
+    pattern = ["git", "reset", "--hard"],
+    decision = "forbidden",
+    justification = "Discards work. Show git status and ask the user.",
+    match = ["git reset --hard HEAD~1"],
+)
