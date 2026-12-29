@@ -91,7 +91,7 @@ $copy.GetEnumerator() | ForEach-Object { if (Test-Path $_.Value) { "exists, merg
 codex --profile astra-sol
 ```
 
-- A profile file is layered on top of `config.toml` only when you pass `--profile` ([config-adv]). Without the flag your setup is unchanged.
+- A profile file is layered on top of `config.toml` only when you pass `--profile` ([config-adv]). Without the flag that profile file is not loaded. The globally installed agent files and rules below still apply.
 - Agent files and rules are **not** part of the profile: they apply to every session. A file named `explorer` replaces the built-in `explorer` ([subagents]).
 - Agent files can also live in a project's `.codex/agents`. Codex loads a project's `.codex/` layers only when you trust the project ([config-basic]).
 - Copy [starter/AGENTS.md](starter/AGENTS.md) into your project only if it has none. Otherwise merge the sections you need.
@@ -232,6 +232,8 @@ Run the checks that cover what changed. Report the exact command, exit code and 
 ```text
 Spawn a reviewer. Give it the diff and SPEC.md, not your opinion. For each finding, check it in the code, then fix it or say why it is wrong.
 ```
+
+For Codex 0.180.0, `codex --profile astra-sol review --uncommitted --effort high` reviews uncommitted changes using the built-in review path. The starter profile sets its `review_model` to Astra. The separate `reviewer` subagent uses Sol with high effort. Either model call consumes quota. Check your installed CLI version and available models first ([release], [config-ref]).
 
 ### 4.8 Commit, PR, CI
 
