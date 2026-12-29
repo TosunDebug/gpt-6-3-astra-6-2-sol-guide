@@ -91,7 +91,7 @@ $copy.GetEnumerator() | ForEach-Object { if (Test-Path $_.Value) { "zaten var, e
 codex --profile astra-sol
 ```
 
-- Profil dosyası yalnız `--profile` verdiğinizde `config.toml` üstüne eklenir ([config-adv]). Bayraksız açılışta düzeniniz aynı kalır.
+- Profil dosyası yalnız `--profile` verdiğinizde `config.toml` üstüne eklenir ([config-adv]). Bayrak verilmezse bu profil dosyası yüklenmez. Aşağıda kurulan global ajan dosyaları ve kurallar yine geçerlidir.
 - Ajan dosyaları ve kurallar profile **dahil değildir**, her oturumda geçerlidir. `explorer` adlı dosya yerleşik `explorer` ajanının yerine geçer ([subagents]).
 - Ajan dosyaları projenin `.codex/agents` klasöründe de durabilir. Codex projenin `.codex/` katmanlarını yalnız projeye güveniyorsanız yükler ([config-basic]).
 - [AGENTS şablonunu](starter/AGENTS.tr.md) projenizde `AGENTS.md` yoksa bu adla kopyalayın. Varsa gereken bölümleri ekleyin.
@@ -232,6 +232,8 @@ Değişeni kapsayan kontrolleri çalıştır. Komutu, çıkış kodunu ve hata s
 ```text
 Bir reviewer aç. Ona görüşünü değil diff'i ve SPEC.md dosyasını ver. Her bulguyu kodda kontrol et, sonra ya düzelt ya neden yanlış olduğunu yaz.
 ```
+
+Codex 0.180.0 için `codex --profile astra-sol review --uncommitted --effort high` kaydedilmemiş değişiklikleri yerleşik inceleme yoluyla inceler. Başlangıç profili `review_model` değerini Astra yapar. Ayrı `reviewer` alt ajanı Sol ve high efor kullanır. Her iki model çağrısı kota tüketir. Önce kurulu CLI sürümünü ve erişilebilir modelleri kontrol edin ([release], [config-ref]).
 
 ### 4.8 Commit, PR, CI
 
