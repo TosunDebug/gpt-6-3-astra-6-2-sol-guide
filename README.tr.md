@@ -70,6 +70,10 @@ Bilgilerin kaynak bağlantıları rehberin içindedir. Topluluk depolarından al
 
 Bu rehber yapay zekâ yardımıyla hazırlandı.
 
+## Ücretli tamamlayıcı
+
+[Codex Audit](https://tools.webboss.com.tr/tr/tools/codex-audit) bu projeden ayrı, ücretli bir üründür. AGENTS.md, config.toml, ajan ve beceri dosyalarını yükle. Çelişen kuralları, ölü yolları, geniş izinleri ve token yükünü satır satır gör. Satış henüz açılmadı. Bu depo ücretsiz ve MIT lisanslı kalır.
+
 ## Lisans
 
 [MIT](LICENSE)

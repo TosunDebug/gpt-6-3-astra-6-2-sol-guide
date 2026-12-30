@@ -71,6 +71,10 @@ Related: [Claude Opus 5.6 and Sonnet 5.6 guide](https://github.com/TosunDebug/op
 
 This guide was prepared with AI assistance.
 
+## Paid companion
+
+[Codex Audit](https://tools.webboss.com.tr/tools/codex-audit) is a separate paid product. Load your AGENTS.md, config.toml, agents and skills. See conflicting rules, dead paths, broad permissions and token cost line by line. Sales are not open yet. This repository stays free under the MIT license.
+
 ## License
 
 [MIT](LICENSE)
